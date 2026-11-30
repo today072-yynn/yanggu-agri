@@ -355,7 +355,7 @@
 
         <div class="tabs">
             <button class="tab-btn active" onclick="filterStatus('open', this)">🟢 접수중 (<span id="count-open">0</span>)</button>
-            <button class="tab-btn" onclick="filterStatus('upcoming', this)">🟡 신청예정 (<span id="count-upcoming">0</span>)</button>
+            <button class="tab-btn" onclick="filterStatus('upcoming', this)">🟡 예정 (<span id="count-upcoming">0</span>)</button>
             <button class="tab-btn" onclick="filterStatus('closed', this)">⚪ 마감 (<span id="count-closed">0</span>)</button>
             <button class="tab-btn" onclick="filterStatus('all', this)">전체 (<span id="count-all">0</span>)</button>
             <button class="list-print-btn" onclick="printListView()">🖨️ 목록 인쇄</button>
@@ -473,7 +473,7 @@
     function printListView() {
         const filterNames = {
             open: '접수중',
-            upcoming: '신청예정',
+            upcoming: '예정',
             closed: '마감',
             all: '전체'
         };
