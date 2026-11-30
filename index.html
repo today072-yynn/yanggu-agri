@@ -310,6 +310,14 @@
             .print-qr-text p { font-size: 0.8rem; color: #333; line-height: 1.4; }
         }
 
+        /* 스마트폰 화면에서 인쇄 버튼 숨김 */
+        @media (max-width: 768px) {
+            .list-print-btn,
+            .print-btn {
+                display: none !important;
+            }
+        }
+
         @media (max-width: 480px) {
             .container { padding: 8px 6px; }
             .calendar-box { padding: 10px 4px; border-radius: 8px; }
