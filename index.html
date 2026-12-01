@@ -144,7 +144,8 @@
         .footer-left {
             display: flex;
             align-items: center;
-            gap: 4px;
+            gap: 5px;
+            flex-wrap: wrap;
         }
         .footer-logo-link {
             display: inline-flex;
@@ -160,6 +161,25 @@
         }
         .footer-logo-img:hover {
             opacity: 1;
+        }
+        .footer-sep {
+            color: #aaa;
+            margin: 0 2px;
+        }
+        .footer-qr-btn {
+            background: transparent;
+            border: none;
+            color: #555;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+            padding: 0 2px;
+            transition: color 0.2s;
+        }
+        .footer-qr-btn:hover {
+            color: var(--primary);
         }
 
         .visitor-counter {
@@ -183,11 +203,12 @@
             color: #c2c7cc;
         }
 
-        #storyModal {
+        #storyModal,
+        #qrModal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.55);
             z-index: 9999;
             justify-content: center;
             align-items: center;
@@ -204,6 +225,9 @@
             flex-direction: column;
             overflow: hidden;
             animation: fadeIn 0.2s ease-out;
+        }
+        .qr-modal-content {
+            max-width: 420px;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -232,6 +256,32 @@
             color: #333;
             line-height: 1.6;
             white-space: pre-line;
+        }
+        .qr-modal-body {
+            padding: 22px 20px;
+            text-align: center;
+            white-space: normal;
+        }
+        .qr-large-img {
+            width: 240px;
+            max-width: 100%;
+            height: auto;
+            border: 2px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 8px;
+            background: white;
+            margin-bottom: 14px;
+        }
+        .qr-modal-title {
+            font-size: 1.05rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+        .qr-modal-desc {
+            font-size: 0.9rem;
+            color: #444;
+            line-height: 1.5;
         }
 
         .print-header { display: none; }
@@ -355,7 +405,7 @@
 
         <div class="tabs">
             <button class="tab-btn active" onclick="filterStatus('open', this)">🟢 접수중 (<span id="count-open">0</span>)</button>
-            <button class="tab-btn" onclick="filterStatus('upcoming', this)">🟡 예정 (<span id="count-upcoming">0</span>)</button>
+            <button class="tab-btn" onclick="filterStatus('upcoming', this)">🟡 신청예정 (<span id="count-upcoming">0</span>)</button>
             <button class="tab-btn" onclick="filterStatus('closed', this)">⚪ 마감 (<span id="count-closed">0</span>)</button>
             <button class="tab-btn" onclick="filterStatus('all', this)">전체 (<span id="count-all">0</span>)</button>
             <button class="list-print-btn" onclick="printListView()">🖨️ 목록 인쇄</button>
@@ -413,7 +463,7 @@
         </div>
     </div>
 
-    <!-- 페이지 하단 카피라이터 (물구나무 로고 링크 및 방문자 카운터) -->
+    <!-- 페이지 하단 카피라이터 (물구나무 로고 링크, 큐알코드 버튼 및 방문자 카운터) -->
     <div class="footer-copyright">
         <div class="footer-left">
             <span>©</span>
@@ -421,11 +471,28 @@
                 <img src="./mulgunamu.png" alt="물구나무" class="footer-logo-img">
             </a>
             <span>All Rights Reserved.</span>
+            <span class="footer-sep">·</span>
+            <button type="button" class="footer-qr-btn" onclick="openQrModal()" title="큰 QR코드 보기">큐알코드</button>
         </div>
         <div class="visitor-counter">
             <span>Today: <b id="visitorToday">-</b></span>
             <span>|</span>
             <span>Total: <b id="visitorTotal">-</b></span>
+        </div>
+    </div>
+</div>
+
+<!-- 큰 QR코드 팝업(모달) 창 -->
+<div id="qrModal" onclick="closeQrModalOutside(event)">
+    <div class="modal-content qr-modal-content">
+        <div class="modal-header">
+            <h3>📱 양구읍 농업지원사업 큐알코드</h3>
+            <button type="button" class="modal-close" onclick="closeQrModal()" aria-label="닫기">&times;</button>
+        </div>
+        <div class="modal-body qr-modal-body">
+            <img src="./yg-nong-QR.jpg" alt="양구읍 농업지원사업 안내 큰 QR코드" class="qr-large-img">
+            <div class="qr-modal-title">휴대폰 카메라로 스캔해 보세요</div>
+            <p class="qr-modal-desc">주변 분들에게 안내할 때 화면을 보여주시면<br>양구읍 농업지원사업 안내 페이지로 바로 연결됩니다.</p>
         </div>
     </div>
 </div>
@@ -473,7 +540,7 @@
     function printListView() {
         const filterNames = {
             open: '접수중',
-            upcoming: '예정',
+            upcoming: '신청예정',
             closed: '마감',
             all: '전체'
         };
@@ -558,6 +625,20 @@
         }
     }
 
+    function openQrModal() {
+        document.getElementById('qrModal').style.display = 'flex';
+    }
+
+    function closeQrModal() {
+        document.getElementById('qrModal').style.display = 'none';
+    }
+
+    function closeQrModalOutside(event) {
+        if (event.target === document.getElementById('qrModal')) {
+            closeQrModal();
+        }
+    }
+
     async function openStoryModal() {
         const modalBody = document.getElementById('storyModalBody');
         document.getElementById('storyModal').style.display = 'flex';
@@ -581,6 +662,13 @@
             closeStoryModal();
         }
     }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeQrModal();
+            closeStoryModal();
+        }
+    });
 
     function switchView(mode) {
         if (mode === 'list') {
