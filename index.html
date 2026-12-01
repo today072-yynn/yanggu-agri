@@ -227,7 +227,7 @@
             animation: fadeIn 0.2s ease-out;
         }
         .qr-modal-content {
-            max-width: 420px;
+            max-width: 440px;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -258,19 +258,19 @@
             white-space: pre-line;
         }
         .qr-modal-body {
-            padding: 22px 20px;
+            padding: 20px;
             text-align: center;
             white-space: normal;
         }
         .qr-large-img {
-            width: 240px;
+            width: 220px;
             max-width: 100%;
             height: auto;
             border: 2px solid var(--primary-light);
             border-radius: 10px;
             padding: 8px;
             background: white;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
         .qr-modal-title {
             font-size: 1.05rem;
@@ -279,9 +279,26 @@
             margin-bottom: 6px;
         }
         .qr-modal-desc {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #444;
             line-height: 1.5;
+        }
+        .qr-shortcut-guide {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background-color: #f4fbf7;
+            border: 1px solid #d4e8dc;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            color: #222;
+            text-align: left;
+            line-height: 1.6;
+        }
+        .qr-shortcut-guide-title {
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 4px;
+            font-size: 0.9rem;
         }
 
         .print-header { display: none; }
@@ -400,7 +417,7 @@
                 <span style="font-size: 1.25rem;">🌾</span>
                 <span class="print-header-title" id="listPrintTitle">양구읍 농업지원사업 안내 (접수중)</span>
             </div>
-            <div class="print-date" id="listPrintDateDisplay">인쇄일: 2026.11.27</div>
+            <div class="print-date" id="listPrintDateDisplay">인쇄일: 2026.12.1</div>
         </div>
 
         <div class="tabs">
@@ -421,7 +438,7 @@
             <img src="./yg-nong-QR.jpg" alt="농업지원사업 안내 QR코드" class="print-qr-img">
             <div class="print-qr-text">
                 <h4>🌾 "농업 지원사업, 시기를 놓치지 마세요!"</h4>
-                <p>• 본 자료는 인쇄된 날짜 기준으로 작성되었습니다.<br>• 사업별 마감일과 추가되는 최신 정보는 핸드폰 카메라로 QR코드를 비춰보시면 실시간으로 바로 확인하실 수 있습니다. (문의: 양구읍사무소 산업팀)</p>
+                <p>• 본 자료는 인쇄된 날짜 기준으로 작성되었습니다.<br>• 사업별 마감일과 추가되는 최신 정보는 핸드폰 카메라로 QR코드를 비춰보시면 실시간으로 바로 확인하실 수 있습니다. (문의: 양구읍사무소 산업팀)<br>• 스마트폰에서 자주 보시려면 브라우저 메뉴의 <strong>[홈 화면에 추가]</strong>로 바로가기 아이콘을 만들어 두세요.</p>
             </div>
         </div>
     </div>
@@ -433,12 +450,12 @@
                 <span style="font-size: 1.25rem;">🌾</span>
                 <span class="print-header-title">양구읍 농업지원사업 안내</span>
             </div>
-            <div class="print-date" id="printDateDisplay">인쇄일: 2026.11.27</div>
+            <div class="print-date" id="printDateDisplay">인쇄일: 2026.12.1</div>
         </div>
 
         <div class="calendar-box">
             <div class="cal-header">
-                <div class="cal-title" id="calMonthTitle">2026년 11월</div>
+                <div class="cal-title" id="calMonthTitle">2026년 12월</div>
                 <div class="cal-nav">
                     <button onclick="changeMonth(-1)">◀ 이전</button>
                     <button onclick="goTodayMonth()">오늘</button>
@@ -453,7 +470,7 @@
             <img src="./yg-nong-QR.jpg" alt="농업지원사업 안내 QR코드" class="print-qr-img">
             <div class="print-qr-text">
                 <h4>🌾 "농업 지원사업, 시기를 놓치지 마세요!"</h4>
-                <p>• 본 자료는 인쇄된 날짜 기준으로 작성되었습니다.<br>• 사업별 마감일과 추가되는 최신 정보는 핸드폰 카메라로 QR코드를 비춰보시면 실시간으로 바로 확인하실 수 있습니다. (문의: 양구읍사무소 산업팀)</p>
+                <p>• 본 자료는 인쇄된 날짜 기준으로 작성되었습니다.<br>• 사업별 마감일과 추가되는 최신 정보는 핸드폰 카메라로 QR코드를 비춰보시면 실시간으로 바로 확인하실 수 있습니다. (문의: 양구읍사무소 산업팀)<br>• 스마트폰에서 자주 보시려면 브라우저 메뉴의 <strong>[홈 화면에 추가]</strong>로 바로가기 아이콘을 만들어 두세요.</p>
             </div>
         </div>
 
@@ -472,7 +489,7 @@
             </a>
             <span>All Rights Reserved.</span>
             <span class="footer-sep">·</span>
-            <button type="button" class="footer-qr-btn" onclick="openQrModal()" title="큰 QR코드 보기">큐알코드</button>
+            <button type="button" class="footer-qr-btn" onclick="openQrModal()" title="큰 QR코드 및 바로가기 추가 안내">큐알코드</button>
         </div>
         <div class="visitor-counter">
             <span>Today: <b id="visitorToday">-</b></span>
@@ -482,7 +499,7 @@
     </div>
 </div>
 
-<!-- 큰 QR코드 팝업(모달) 창 -->
+<!-- 큰 QR코드 및 바로가기 안내 팝업(모달) 창 -->
 <div id="qrModal" onclick="closeQrModalOutside(event)">
     <div class="modal-content qr-modal-content">
         <div class="modal-header">
@@ -493,6 +510,12 @@
             <img src="./yg-nong-QR.jpg" alt="양구읍 농업지원사업 안내 큰 QR코드" class="qr-large-img">
             <div class="qr-modal-title">휴대폰 카메라로 스캔해 보세요</div>
             <p class="qr-modal-desc">주변 분들에게 안내할 때 화면을 보여주시면<br>양구읍 농업지원사업 안내 페이지로 바로 연결됩니다.</p>
+            <div class="qr-shortcut-guide">
+                <div class="qr-shortcut-guide-title">📌 스마트폰 홈 화면 바로가기 아이콘 만들기</div>
+                • <strong>안드로이드(Chrome):</strong> 오른쪽 위 <strong>⋮(메뉴)</strong> → <strong>홈 화면에 추가</strong><br>
+                • <strong>삼성 인터넷:</strong> 오른쪽 아래 <strong>≡(메뉴)</strong> → <strong>현재 페이지 추가</strong> → <strong>홈 화면</strong><br>
+                • <strong>아이폰(Safari):</strong> 아래 가운데 <strong>공유 버튼(□↑)</strong> → <strong>홈 화면에 추가</strong>
+            </div>
         </div>
     </div>
 </div>
