@@ -893,8 +893,8 @@
         }
 
         const summaryHtml = p.summary
-            ? `<div class="card-summary">📌 요약: ${formatRichText(p.summary)}</div>`
-            : `<div class="card-summary card-summary-empty">📌 요약: 자세히 보기에서 내용을 확인하세요.</div>`;
+            ? `<div class="card-summary">${formatRichText(p.summary)}</div>`
+            : `<div class="card-summary card-summary-empty">자세히 보기에서 내용을 확인하세요.</div>`;
 
         const safePhone = escapeHtml(p.phone);
         const telDigits = p.phone.replace(/[^0-9+]/g, '');
